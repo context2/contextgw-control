@@ -42,8 +42,9 @@ ENTRIES: dict[str, Entry] = {
                             f"and contact {SUPPORT} if it keeps happening.", public=True),
     "signin_invalid": Entry(401, "Sign-in not verified", "Your sign-in could not be verified. Sign in again, and "
                             f"contact {SUPPORT} if it keeps happening.", public=True),
-    "signin_no_access": Entry(403, "No access", "The account {who} has no access to this console. Ask an "
-                              "administrator to add it to the operators or viewers.", public=True),
+    "signin_no_access": Entry(403, "No access",
+                              "The account {who} has no access to this console. Ask an administrator to add it.",
+                              public=True),
     # Permissions
     "address_closed": Entry(403, "Not available", "This address is not open to anyone. Check the link and try "
                             "again.", public=True),
@@ -80,8 +81,9 @@ ENTRIES: dict[str, Entry] = {
                              "register the gateway first."),
     "org_unknown": Entry(404, "Organization not found", "There is no organization {org}. Refresh the list to see the "
                          "current organizations."),
-    "org_not_found": Entry(404, "Organization not found", "This organization was not found, or you no longer have "
-                           "access to it. Go back to your account to see your organizations.", public=True),
+    "org_not_found": Entry(404, "Organization not found",
+                           "This organization was not found, or you no longer have access. Go back to your account.",
+                           public=True),
     "tenant_unknown": Entry(404, "Tenant not found", "There is no tenant {tenant}. Refresh the list to see the "
                             "current tenants."),
     "plan_unknown": Entry(404, "Plan not found", "There is no plan {plan}. Refresh the list to see the current "
@@ -104,19 +106,22 @@ ENTRIES: dict[str, Entry] = {
                         "another handle."),
     "tenant_taken": Entry(409, "Handle taken", "The handle {handle} is already in use on this gateway. Pick another "
                           "handle."),
-    "tenant_handle_reserved": Entry(400, "Handle reserved", "Handles made of u- and 12 letters or digits are kept for "
-                                    "people who sign up on a gateway. Pick another handle."),
-    "plan_default": Entry(409, "Plan in use", "New organizations start on this plan, so it cannot be deleted. Turn "
-                          "it off instead to stop new sign-ups on it."),
+    "tenant_handle_reserved": Entry(400, "Handle reserved",
+                                    "Handles made of u- and 12 letters or digits are kept for sign-ups. Pick another "
+                                    "handle."),
+    "plan_default": Entry(409, "Plan in use",
+                          "New organizations start on this plan, so it cannot be deleted. Turn it off instead."),
     "plan_used": Entry(409, "Plan in use", "This plan is used by {orgs}, so it cannot be deleted. Move them to another "
                        "plan first."),
     "org_has_children": Entry(400, "Organizations inside", "This organization has other organizations inside it. "
                               "Delete those first."),
-    "org_plan_subscribed": Entry(409, "Plan set by subscription", "This organization's plan follows its paid "
-                                 "subscription, so it was not changed. Change the subscription instead."),
+    "org_plan_subscribed": Entry(409, "Plan set by subscription",
+                                 "This plan follows its paid subscription, so it was not changed. Change the "
+                                 "subscription instead."),
     "tenant_no_plan": Entry(409, "No tenant plan", "A tenant has no plan of its own. Change the plan of one of its "
                             "organizations instead."),
-    "gateway_moved_unreachable": Entry(409, "Address not answering", "Nothing answers at that address, so it was not saved."),
+    "gateway_moved_unreachable": Entry(409, "Address not answering",
+                                       "Nothing answers at that address, so it was not saved."),
     "intelligence_unsupported": Entry(409, "Gateway update needed", "{who} is too old to manage intelligence from "
                                       "here. Update the gateway, then try again."),
     # Limits
@@ -165,8 +170,8 @@ ENTRIES: dict[str, Entry] = {
                                   public=True),
     "card_declined": Entry(402, "Card declined", "Your card was declined, and nothing was charged. Try another card "
                            "or contact your bank.", public=True),
-    "payment_failed": Entry(502, "Payment provider not answering", "The payment provider did not accept the request. "
-                            "Try again in a minute, and check its dashboard if it keeps happening.",
+    "payment_failed": Entry(502, "Payment provider not answering",
+                            "The payment provider did not accept the request. Try again in a minute.",
                             customer=PAYMENTS_DOWN),
     # Account
     "account_confirm": Entry(400, "Confirmation needed", "Type your account ID exactly as shown to confirm.",
@@ -183,84 +188,98 @@ ENTRIES: dict[str, Entry] = {
     "signup_failed": Entry(502, "Account not created", "Your account could not be created right now. Try again in a "
                            f"few minutes, and contact {SUPPORT} if it keeps happening.", public=True),
     # Operator billing
-    "billing_not_configured": Entry(503, "Payments not set up", "Payments are not set up on this control plane. Add "
-                                    "the payment provider key to its settings, then try again."),
+    "billing_not_configured": Entry(503, "Payments not set up",
+                                    "Payments are not set up here. Add the payment provider key, then try again."),
     "billing_sync_failed": Entry(502, "Sync failed", "The payment provider did not accept the plan sync. Check the "
                                  "payment provider key, then sync again."),
-    "overage_failed": Entry(502, "Usage not billed", "The payment provider did not accept the usage charge. Try again "
-                            "in a minute: trying again never charges twice."),
+    "overage_failed": Entry(502, "Usage not billed",
+                            "The payment provider did not accept the usage charge. Try again: it never charges twice."),
     "overage_no_subscription": Entry(409, "No subscription", "This organization has no subscription, so usage cannot "
                                      "go on its invoice. Make a manual invoice instead."),
-    "overage_nothing": Entry(400, "Nothing to bill", "There is no priced usage in {month}, so nothing was added to the "
-                             "invoice. Check the plan's price per 1,000 searches if you expected a charge."),
+    "overage_nothing": Entry(400, "Nothing to bill",
+                             "There is no priced usage in {month}, so nothing was added to the invoice."),
     "overage_done": Entry(409, "Already billed", "The usage for {month} is already on an invoice. Nothing more was "
                           "added."),
     "invoice_child": Entry(409, "Billed above", "This organization is billed on the invoice of the organization above "
                            "it. Make the invoice there."),
-    "invoice_subscribed": Entry(409, "Billed by subscription", "This organization pays by subscription, so its "
-                                "invoices are made automatically. No manual invoice is needed."),
+    "invoice_subscribed": Entry(409, "Billed by subscription",
+                                "This organization pays by subscription, so its invoices are made automatically."),
     "invoice_done": Entry(409, "Already invoiced", "The month {month} is already invoiced. Open the invoice from the "
                           "Billing page."),
-    "invoice_nothing": Entry(400, "Nothing to invoice", "There is nothing to invoice for {month}, because the plan is "
-                             "free and no usage is priced. No invoice is needed."),
+    "invoice_nothing": Entry(400, "Nothing to invoice",
+                             "There is nothing to invoice for {month}: the plan is free and no usage is priced."),
     "invoice_failed": Entry(502, "Invoice not made", "The payment provider did not accept the invoice, so no "
                             "invoice was sent. Try again in a minute."),
     # Payment events: the payment provider reads these and sends the event again after a failure
-    "webhook_too_large": Entry(413, "Event too large", "The event is larger than the control plane accepts, so it was "
-                               "not read. Check that the endpoint receives only payment events."),
-    "webhook_not_configured": Entry(400, "Payments not set up", "Payments are not set up on this control plane, so "
-                                    "the event was not applied. Set up payments, or remove the endpoint."),
-    "webhook_signature": Entry(400, "Signature not valid", "The event's signature does not match the secret this "
-                               "control plane holds. Sync payments again to renew the endpoint."),
-    "webhook_mode": Entry(400, "Wrong payment mode", "The event comes from the other payment mode, test or live, and "
-                          "was not applied. Point the endpoint at the matching control plane."),
+    "webhook_too_large": Entry(413, "Event too large",
+                               "The event is too large, so it was not read. Check that the endpoint gets only payment"
+                               " events."),
+    "webhook_not_configured": Entry(400, "Payments not set up",
+                                    "Payments are not set up, so the event was not applied. Set them up, or remove "
+                                    "the endpoint."),
+    "webhook_signature": Entry(400, "Signature not valid",
+                               "The event's signature does not match this control plane's secret. Sync payments "
+                               "again."),
+    "webhook_mode": Entry(400, "Wrong payment mode",
+                          "The event is from the other payment mode, test or live, so it was not applied."),
     "webhook_retry": Entry(500, "Event not applied", "The event was not applied, and nothing was changed. It is "
                            "applied when it is sent again."),
     # Mail
-    "mail_not_configured": Entry(502, "Mail not set up", "Mail is not set up, so the message was not sent. Add the "
-                                 "mail service key to the control plane's settings, then send a test."),
-    "mail_unreachable": Entry(502, "Mail service not reachable", "The mail service could not be reached, so the "
-                              "message was not sent. Check the control plane's network access, then send a test."),
-    "mail_key_refused": Entry(502, "Mail key refused", "The mail service did not accept the control plane's key, so "
-                              "the message was not sent. Check the mail settings, then send a test."),
-    "mail_sender_unverified": Entry(502, "Sender not verified", "The sender's domain is not verified with the mail "
-                                    "service, so the message was not sent. Verify the domain, then send a test."),
-    "mail_busy": Entry(502, "Mail slowed down", "The mail service is limiting how fast mail goes out, so the message "
-                       "was not sent. Send it again in a minute."),
-    "mail_refused": Entry(502, "Mail refused", "The mail service refused the message, so it was not sent. Check the "
-                          "sender address and the mail settings, then send a test."),
-    "mail_server_failed": Entry(502, "Mail not sent", "The mail server did not take the message, so it was not sent. "
-                                "Check the mail server settings on the Mail page, then send a test."),
-    "mail_template_broken": Entry(502, "Template not filled in", "The {template} template could not be filled in, "
-                                  "so the message was not sent. Check the control plane's logs for the missing value."),
+    "mail_not_configured": Entry(502, "Mail not set up",
+                                 "Mail is not set up, so the message was not sent. Add the mail service key, then "
+                                 "send a test."),
+    "mail_unreachable": Entry(502, "Mail service not reachable",
+                              "The mail service could not be reached, so the message was not sent. Check the network,"
+                              " then send a test."),
+    "mail_key_refused": Entry(502, "Mail key refused",
+                              "The mail service refused the control plane's key, so the message was not sent. Check "
+                              "the mail settings."),
+    "mail_sender_unverified": Entry(502, "Sender not verified",
+                                    "The sender's domain is not verified, so the message was not sent. Verify the "
+                                    "domain, then send a test."),
+    "mail_busy": Entry(502, "Mail slowed down",
+                       "The mail service is slowing mail down, so the message was not sent. Try again in a minute."),
+    "mail_refused": Entry(502, "Mail refused",
+                          "The mail service refused the message. Check the sender address and mail settings, then "
+                          "send a test."),
+    "mail_server_failed": Entry(502, "Mail not sent",
+                                "The mail server did not take the message. Check the mail settings, then send a test."),
+    "mail_template_broken": Entry(502, "Template not filled in",
+                                  "The {template} template could not be filled in, so nothing was sent. Check the "
+                                  "logs for the missing value."),
     "mail_address": Entry(400, "Address not valid", "{to} is not an email address. Check the address and try again."),
     "mail_status_unknown": Entry(502, "Delivery unknown", "The mail service could not say what happened to this "
                                  "message. Try again in a minute."),
     # The user directory
-    "directory_unreachable": Entry(502, "Directory not reachable", "The control plane could not reach the user "
-                                   "directory. Check that it is running and that its address is correct, then try "
-                                   "again."),
-    "directory_denied": Entry(502, "Directory refused access", "The user directory did not accept the control "
-                              "plane's credentials. Check the client set up for the control plane, then try again."),
+    "directory_unreachable": Entry(502, "Directory not reachable",
+                                   "The control plane could not reach the user directory. Check that it is running "
+                                   "and its address is right."),
+    "directory_denied": Entry(502, "Directory refused access",
+                              "The user directory did not accept the control plane's credentials. Check its client "
+                              "setup."),
     "directory_not_found": Entry(502, "Not in the directory", "The user directory could not find what was asked for. "
                                  "Refresh the page and try again."),
     "directory_error": Entry(502, "Directory problem", "The user directory had a problem. Try again in a minute, and "
                              "check its logs if it keeps happening."),
     "directory_refused": Entry(502, "Directory refused", "The user directory refused the request. Check its logs for "
                                "the reason, then try again."),
-    "directory_agents_denied": Entry(502, "Agents not listed", "The user directory does not let the control plane "
-                                     "list agents. Allow its client to read agents, then refresh."),
+    "directory_agents_denied": Entry(502, "Agents not listed",
+                                     "The user directory does not let the control plane list agents. Allow its client"
+                                     " to read agents."),
     # Gateways: {who} is the gateway, by name, and {doing} what it was asked to do
-    "gateway_unreachable": Entry(502, "Gateway not reachable", "The control plane could not reach {who}. Check that "
-                                 "the gateway is running and that its address is correct, then try again.",
+    "gateway_unreachable": Entry(502, "Gateway not reachable",
+                                    "The control plane could not reach {who}. Check that it is running and its "
+                                    "address is right.",
                                  customer=DOWN),
     "gateway_timeout": Entry(504, "Gateway too slow", "{who} did not answer in time while {doing}. Nothing was "
                              "changed, so try again in a minute.", customer=DOWN),
-    "gateway_timeout_change": Entry(504, "Gateway too slow", "{who} did not answer in time while {doing}. Check the "
-                                    "current status before you try again, as the change could already be done.",
+    "gateway_timeout_change": Entry(504, "Gateway too slow",
+                                         "{who} did not answer in time while {doing}. Check its status "
+                                         "before you try again: the change may be done.",
                                     customer=SLOW_CHANGE),
-    "gateway_credentials": Entry(502, "Gateway refused access", "{who} did not accept the control plane's "
-                                 "credentials. Check that the secret saved here matches the gateway's control secret.",
+    "gateway_credentials": Entry(502, "Gateway refused access",
+                                     "{who} did not accept the control plane's credentials. "
+                                     "Check that the saved secret matches its control secret.",
                                  customer=DOWN),
     "gateway_not_found": Entry(404, "Not on the gateway", "{who} could not find what was asked for while {doing}. "
                                "Refresh the page to see the current state.",
@@ -274,27 +293,29 @@ ENTRIES: dict[str, Entry] = {
                                                      "and try again.")),
     "gateway_busy": Entry(429, "Gateway busy", "{who} is handling too many requests. Wait a minute and try again.",
                           customer=DOWN),
-    "gateway_error": Entry(502, "Gateway problem", "{who} had a problem while {doing}. Try again in a minute, and "
-                           "check the gateway's logs if it keeps happening.", customer=DOWN),
+    "gateway_error": Entry(502, "Gateway problem", "{who} had a problem while {doing}. Try again in a minute.",
+                           customer=DOWN),
     "gateway_refused": Entry(502, "Gateway refused", "{who} refused the request while {doing}. Check the gateway's "
                              "logs for the reason, then try again.", customer=DOWN),
     "gateway_unreadable": Entry(502, "Reply not readable", "{who} sent a reply the control plane could not read. "
                                 "Check that the saved address points to the gateway.", customer=DOWN),
-    "gateway_secret_locked": Entry(503, "Secret locked", "The saved secret of {who} is encrypted, and the key that "
-                                   "opens it is not set. Set the encryption key on the control plane and restart it."),
-    "gateway_secret_mismatch": Entry(503, "Secret locked", "The encryption key on the control plane does not open the "
-                                     "saved secret of {who}. Set the key it was saved with, or save the secret again."),
+    "gateway_secret_locked": Entry(503, "Secret locked",
+                                   "The saved secret of {who} is encrypted and its key is not set. Set the encryption"
+                                   " key and restart."),
+    "gateway_secret_mismatch": Entry(503, "Secret locked",
+                                     "The encryption key does not open the saved secret of {who}. Set the key it was "
+                                     "saved with, or save the secret again."),
     "gateway_agents_unreadable": Entry(502, "Agents not readable", "{who} sent an agent list the control plane could "
                                        "not read. Update the gateway, then refresh."),
     "gateway_tenants_unreadable": Entry(502, "Tenants not readable", "{who} sent a tenant list the control plane "
                                         "could not read. Update the gateway, then refresh."),
-    "job_lost": Entry(404, "Job lost", "The gateway no longer knows this job, so its result is unknown. Check the "
-                      "module on the Modules page before you try again."),
+    "job_lost": Entry(404, "Job lost",
+                      "The gateway no longer knows this job, so its result is unknown. Check the Modules page before "
+                      "you try again."),
     "job_failed": Entry(502, "Module job failed", "{doing} {module} did not finish on {who}. Check the gateway's "
                         "logs for the reason, then try again."),
     # Anything else
-    "unexpected": Entry(500, "Something went wrong", "Something went wrong on our side. Try again in a minute, and "
-                        "check the control plane's logs for the request ID if it keeps happening.",
+    "unexpected": Entry(500, "Something went wrong", "Something went wrong on our side. Try again in a minute.",
                         customer=("Something went wrong", "Something went wrong on our side. Try again in a minute, "
                                   f"and contact {SUPPORT} with the request ID if it keeps happening.")),
 }
