@@ -81,7 +81,7 @@ export function OrgTable({ orgs, listing }: { orgs: OrgCard[]; listing?: Listing
   const columns: Column<OrgCard>[] = [
     { key: 'name', title: 'Organization', sortable: true, render: (o) => (
       <Group gap={8} wrap="nowrap">
-        <span><Text size="sm" fw={600} component="span">{o.name}</Text>{' '}<Text size="xs" c="dimmed" ff="monospace" component="span">{o.org_id}</Text></span>
+        <Text size="sm" fw={600} component="span">{o.name}</Text>
         <Relation org={o} />
       </Group>
     ) },
