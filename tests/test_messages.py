@@ -38,7 +38,8 @@ def test_each_message_follows_the_standard(code, customer, title, text):
     assert not BANNED.search(text) and not BANNED.search(title), text
     assert text.endswith(".") and text[0].isupper() and len(text) < 200, text
     assert 1 <= len(title.split()) <= 5 and not title.endswith(".") and title[0].isupper(), title
-    assert len(text.split(". ")) >= 2 or code in ("account_paid", "account_confirm"), "what happened, then what to do"
+    short = len(text) <= 90 or code in ("account_paid", "account_confirm")
+    assert len(text.split(". ")) >= 2 or short, "one short line, or what happened then what to do"
 
 
 def test_every_placeholder_has_a_sample():

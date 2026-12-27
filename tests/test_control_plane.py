@@ -121,11 +121,13 @@ def test_a_limit_the_gateway_does_not_enforce_is_refused(registered):
     assert registered.put("/api/plans/pro", json=plan).status_code == 400
 
 
-def test_an_organization_limit_override_survives_a_plan_change(registered, fake):
+def test_a_plan_change_resets_an_organization_limit_override(registered, fake):
     tenant(registered, "globex", "basic")
     registered.patch("/api/orgs/eu-1:globex", json={"limits": {"spaces": 9}})
-    registered.patch("/api/orgs/eu-1:globex", json={"plan_id": "pro"})
     assert fake.orgs["globex"]["plan"]["limits"]["spaces"] == 9
+    registered.patch("/api/orgs/eu-1:globex", json={"plan_id": "pro"})
+    pro = registered.get("/api/catalog").json()["plans"]["pro"]["limits"]["spaces"]
+    assert fake.orgs["globex"]["plan"]["limits"]["spaces"] == pro
 
 
 def test_a_model_rollout_reaches_only_its_scope(registered, fake):
