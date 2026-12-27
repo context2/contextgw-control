@@ -745,7 +745,7 @@ function write(method: string, parts: string[], q: URLSearchParams, body: Record
       const g = gateways.find((x) => x.gateway_id === b);
       if (!g) throw failure(404);
       if (typeof body.url === 'string' && body.url !== g.url && !g.up && !body.force) {
-        throw failure(409, { title: 'Address not answering', detail: 'The gateway does not answer at the new address, so it was not saved. Check the address, or turn on Save even if it does not answer.' });
+        throw failure(409, { title: 'Address not answering', detail: 'Nothing answers at that address, so it was not saved.' });
       }
       if (typeof body.name === 'string') g.name = body.name;
       if (typeof body.url === 'string') g.url = body.url;

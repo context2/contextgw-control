@@ -116,9 +116,7 @@ ENTRIES: dict[str, Entry] = {
                                  "subscription, so it was not changed. Change the subscription instead."),
     "tenant_no_plan": Entry(409, "No tenant plan", "A tenant has no plan of its own. Change the plan of one of its "
                             "organizations instead."),
-    "gateway_moved_unreachable": Entry(409, "Address not answering", "The gateway does not answer at the new "
-                                       "address, so it was not saved. Check the address, or turn on Save even if it "
-                                       "does not answer."),
+    "gateway_moved_unreachable": Entry(409, "Address not answering", "Nothing answers at that address, so it was not saved."),
     "intelligence_unsupported": Entry(409, "Gateway update needed", "{who} is too old to manage intelligence from "
                                       "here. Update the gateway, then try again."),
     # Limits
