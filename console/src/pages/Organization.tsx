@@ -57,7 +57,7 @@ function Edit({ tenant, org, catalog, reload }: { tenant: string; org: OrgDetail
   const info = useApi<{ labels: Record<string, string> }>('/intelligence');
   const labels = info.data?.labels ?? {};
   const own = org.features ?? {};
-  const seedLimits = () => Object.fromEntries(catalog.limits.map((l) => [l, org.plan.limits[l] ?? ''])) as Record<string, number | ''>;
+  const seedLimits = () => Object.fromEntries(catalog.limits.map((l) => [l, org.limits?.[l] ?? ''])) as Record<string, number | ''>;
   const seedSwitches = (): Record<string, string> => ({
     intelligence: own.intelligence === undefined ? 'plan' : String(own.intelligence),
     ...Object.fromEntries(Object.keys(labels).map((k) => [k, own.intelligence_features?.[k] === undefined ? 'plan' : String(own.intelligence_features[k])])),
@@ -158,11 +158,11 @@ function Edit({ tenant, org, catalog, reload }: { tenant: string; org: OrgDetail
             <Section title="Plan and Limits" description="Limits set here override the plan.">
               <Rows>
                 <Row label="Plan" description="Its price and default limits.">
-                  <Select aria-label="Plan" data={plans} value={plan} onChange={(v) => v && setPlan(v)} />
+                  <Select aria-label="Plan" data={plans} value={plan} onChange={(v) => { if (v) { setPlan(v); if (v !== org.plan_id) setLimits(Object.fromEntries(catalog.limits.map((l) => [l, '']))); } }} />
                 </Row>
                 {catalog.limits.map((l) => (
                   <Row key={l} label={label(l)} description="Empty follows the plan." htmlFor={`limit-${l}`}>
-                    <NumberInput id={`limit-${l}`} aria-label={label(l)} min={0} value={limits[l] ?? ''}
+                    <NumberInput id={`limit-${l}`} aria-label={label(l)} min={0} value={limits[l] ?? ''} placeholder={String(catalog.plans[plan]?.limits[l] ?? 'No limit')}
                       onChange={(v) => setLimits({ ...limits, [l]: v === '' ? '' : Number(v) })} />
                   </Row>
                 ))}

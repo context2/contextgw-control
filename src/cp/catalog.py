@@ -1,17 +1,23 @@
 # Copyright 2026 CXT2. SPDX-License-Identifier: LicenseRef-CXT2-Proprietary
 """What the control plane offers: plans, the models an organization may use and the plugins a gateway may carry."""
 
-# The Ultimate only intelligence features of the skills registry
+# The skills registry's intelligence features: every plan has them, but the security review, which is Ultimate only
 SKILL_FEATURES = ("skill_review", "skill_recommendation", "skill_quality", "skill_describe")
+OTHER_SKILL_FEATURES = SKILL_FEATURES[1:]
 # Insights under the playground's search: on for every plan, whatever the plan's intelligence
 PLAYGROUND_INSIGHTS = "playground_insights"
-LOWER_SWITCHES = dict.fromkeys(SKILL_FEATURES, False) | {PLAYGROUND_INSIGHTS: True}
+SEARCH_FEATURES = ("context_discovery", "document_classification", "retrieval_scoring", "query_rewrite")  # Standard adds these
+OTHER_FEATURES = ("agent_routing", "source_routing", "rerank", "query_intent", "memory_curation", "personalization")
+_SKILLS_ON = dict.fromkeys(OTHER_SKILL_FEATURES, True) | {"skill_review": False}
+LOWER_SWITCHES = _SKILLS_ON | {PLAYGROUND_INSIGHTS: True}
+STANDARD_SWITCHES = (dict.fromkeys(SEARCH_FEATURES, True) | dict.fromkeys(OTHER_FEATURES, False) | _SKILLS_ON
+                     | {PLAYGROUND_INSIGHTS: True})
 ULTIMATE_SWITCHES = dict.fromkeys(SKILL_FEATURES, True) | {PLAYGROUND_INSIGHTS: True}
 
 PLANS = {
     "free": {"name": "Basic", "price": 0, "searches_per_1k_cents": 0,
              "limits": {"spaces": 1, "tokens": 3, "documents": 200, "requests_per_minute": 30,
-                        "searches_per_day": 200, "context_tokens_per_day": 50000, "intelligence_calls_per_day": 0,
+                        "searches_per_day": 200, "context_tokens_per_day": 50000, "intelligence_calls_per_day": 50,
                         "skills": 10, "skill_bytes": 50_000_000},
              "features": {"intelligence": False, "memory": True, "skills": True, "connectors": ["files"],
                           "intelligence_features": dict(LOWER_SWITCHES)},
@@ -20,13 +26,13 @@ PLANS = {
              "highlights": ["1 space", "200 documents", "200 searches a day", "10 skills"]},
     "basic": {"name": "Standard", "price": 49, "searches_per_1k_cents": 0,
               "limits": {"spaces": 3, "tokens": 10, "documents": 2000, "requests_per_minute": 60,
-                         "searches_per_day": 2000, "context_tokens_per_day": 500000, "intelligence_calls_per_day": 0,
+                         "searches_per_day": 2000, "context_tokens_per_day": 500000, "intelligence_calls_per_day": 500,
                          "skills": 50, "skill_bytes": 200_000_000},
-              "features": {"intelligence": False, "memory": True, "skills": True, "connectors": ["files"],
-                           "intelligence_features": dict(LOWER_SWITCHES)},
+              "features": {"intelligence": True, "memory": True, "skills": True, "connectors": ["files"],
+                           "intelligence_features": dict(STANDARD_SWITCHES)},
               "models": {"embedder": "Xenova/bge-small-en-v1.5", "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"},
               "enabled": True, "public": True, "order": 1, "currency": "usd", "description": "For small teams.",
-              "highlights": ["3 spaces", "2,000 documents", "2,000 searches a day", "Skills"]},
+              "highlights": ["3 spaces", "2,000 documents", "2,000 searches a day", "Skills", "Intelligence"]},
     "pro": {"name": "Ultimate", "price": 399, "searches_per_1k_cents": 20,
             "limits": {"spaces": 50, "tokens": 200, "documents": 100000, "requests_per_minute": 600,
                        "searches_per_day": 100000, "context_tokens_per_day": 20000000,

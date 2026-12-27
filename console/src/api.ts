@@ -105,7 +105,7 @@ export interface Catalog { plans: Record<string, Plan>; models: Record<string, s
 export interface Org {
   gateway: string; org_id: string; tenant: string; tenant_name?: string; name: string; parent: string | null;
   status: 'active' | 'suspended';
-  plan_id: string; plan_name: string;
+  plan_id: string; plan_name: string; limits?: Record<string, number>;
   plan: { limits: Record<string, number>; models: Record<string, string>; features: Plan['features'] };
   synced: boolean; error: string | null; origin?: 'gateway' | 'control';
   features?: { intelligence?: boolean; intelligence_features?: Record<string, boolean> };

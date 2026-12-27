@@ -444,6 +444,8 @@ class Billing:
             record["plan_id"] = pid
         elif status in ENDED:
             record["plan_id"] = DEFAULT_PLAN
+        if record["plan_id"] != before[0]:
+            record["limits"] = {}  # a new plan brings its own limits: no figure kept from the old one
         shown = ENDED.get(status, status)
         ending = unix(sub.get("cancel_at")) or (period_end if sub.get("cancel_at_period_end") else None)
         billing.update(status=shown, subscription=sub["id"], renews_at=period_end if status in LIVE and not ending

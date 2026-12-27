@@ -38,7 +38,9 @@ from cp.catalog import (
     MAX_ORGS,
     MODELS,
     OLD_NAMES,
+    PLAYGROUND_INSIGHTS,
     PLANS,
+    SKILL_FEATURES,
     limit_changes,
 )
 from cp.core import Core
@@ -277,8 +279,24 @@ def build_app(
                 free.setdefault("highlights", []).append("10 skills")
             for record in store.data["orgs"].values():  # its organizations are pushed once, by the next poll
                 record["synced"] = bool(record.get("synced")) and record.get("plan_id") != "free"
+    if held.get("intel_v", 0) < 1:  # skills use intelligence on every plan, the security review on Ultimate only, and
+        for pid in ("free", "basic"):  # Standard gains some features; an edited plan stays
+            calls = 0
+            plan = plans.get(pid)
+            if not plan or plan["features"].get("intelligence_features") != {**dict.fromkeys(SKILL_FEATURES, False),
+                                                                              PLAYGROUND_INSIGHTS: True}:
+                continue
+            fresh = PLANS[pid]
+            plan["features"]["intelligence"] = fresh["features"]["intelligence"]
+            plan["features"]["intelligence_features"] = dict(fresh["features"]["intelligence_features"])
+            if plan["limits"].get("intelligence_calls_per_day") == calls:
+                plan["limits"]["intelligence_calls_per_day"] = fresh["limits"]["intelligence_calls_per_day"]
+            if pid == "basic" and "Intelligence" not in plan.get("highlights", []):
+                plan.setdefault("highlights", []).append("Intelligence")
+            for record in store.data["orgs"].values():  # its organizations are pushed once, by the next poll
+                record["synced"] = bool(record.get("synced")) and record.get("plan_id") != pid
     store.data["catalog"] = {"plans": sorted({*held["plans"], *PLANS}), "limits": list(LIMITS), "fields": list(FIELDS),
-                             "renamed": True, "features_v": 3, "models_v": 1, "skills_v": 1}
+                             "renamed": True, "features_v": 3, "models_v": 1, "skills_v": 1, "intel_v": 1}
     store.save()
     adopt_plan = settings.adopt_plan if settings.adopt_plan in plans else DEFAULT_PLAN
     signup_plan = settings.signup_plan if settings.signup_plan in plans else DEFAULT_PLAN
@@ -1105,6 +1123,8 @@ def build_app(
             if app.state.subscribed(key) and not body.force:
                 raise Refusal("org_plan_subscribed")
         before = {"status": record["status"], "plan_id": record["plan_id"], "limits": plan_of(record)["limits"]}
+        if changes.get("plan_id") not in (None, record["plan_id"]):
+            record["limits"] = {}  # a new plan brings its own limits: none of the old one's overrides stay
         if "limits" in changes:
             record["limits"] = {**record["limits"], **changes.pop("limits")}
         if "features" in changes:

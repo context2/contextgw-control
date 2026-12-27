@@ -67,14 +67,17 @@ def test_a_customer_cannot_read_intelligence(three, store, settings):
         assert cp.get("/api/intelligence").status_code == 403
 
 
-def test_skill_features_only_on_ultimate(three, fake, store, settings):
+def test_skill_review_only_on_ultimate_other_skill_features_on_every_plan(three, fake, store, settings):
     fake.skills = True
     poller.poll_once(store, reach(settings))
     plans = three.get("/api/intelligence").json()["plans"]
     skill = ("skill_review", "skill_recommendation", "skill_quality", "skill_describe")
     assert all(plans["pro"]["intelligence_features"][k] is True for k in skill)
-    assert all(plans[p]["intelligence_features"][k] is False for p in ("free", "basic") for k in skill)
-    assert not plans["basic"]["intelligence"] and plans["pro"]["intelligence"]
+    assert all(plans[p]["intelligence_features"]["skill_review"] is False for p in ("free", "basic"))
+    assert all(plans[p]["intelligence_features"][k] is True for p in ("free", "basic") for k in skill[1:])
+    assert not plans["free"]["intelligence"] and plans["basic"]["intelligence"] and plans["pro"]["intelligence"]
+    assert plans["basic"]["intelligence_features"]["context_discovery"] is True
+    assert plans["basic"]["intelligence_features"]["personalization"] is False
     labels = three.get("/api/intelligence").json()["labels"]
     assert labels["skill_review"] == "Skill security review" and labels["skill_describe"] == "Description helper"
     three.patch("/api/orgs/eu-1:acme-eu", json={"features": {"intelligence_features": {"skill_review": False}}})
