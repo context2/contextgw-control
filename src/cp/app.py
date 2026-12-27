@@ -38,8 +38,8 @@ from cp.catalog import (
     MAX_ORGS,
     MODELS,
     OLD_NAMES,
-    PLAYGROUND_INSIGHTS,
     PLANS,
+    PLAYGROUND_INSIGHTS,
     SKILL_FEATURES,
     limit_changes,
 )

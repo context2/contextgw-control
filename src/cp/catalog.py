@@ -6,7 +6,8 @@ SKILL_FEATURES = ("skill_review", "skill_recommendation", "skill_quality", "skil
 OTHER_SKILL_FEATURES = SKILL_FEATURES[1:]
 # Insights under the playground's search: on for every plan, whatever the plan's intelligence
 PLAYGROUND_INSIGHTS = "playground_insights"
-SEARCH_FEATURES = ("context_discovery", "document_classification", "retrieval_scoring", "query_rewrite")  # Standard adds these
+# Standard adds these
+SEARCH_FEATURES = ("context_discovery", "document_classification", "retrieval_scoring", "query_rewrite")
 OTHER_FEATURES = ("agent_routing", "source_routing", "rerank", "query_intent", "memory_curation", "personalization")
 _SKILLS_ON = dict.fromkeys(OTHER_SKILL_FEATURES, True) | {"skill_review": False}
 LOWER_SWITCHES = _SKILLS_ON | {PLAYGROUND_INSIGHTS: True}
