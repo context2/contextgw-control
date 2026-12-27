@@ -206,7 +206,7 @@ def mount(app: FastAPI, core: Core) -> None:
                 {"key": "playground_insights", "label": "Playground insights", "on": (
                     features.get("intelligence_features") or {}).get("playground_insights") is not False},
                 {"key": "skills_smart", "label": "Skill insights", "on": bool(
-                    features.get("skills") and features.get("intelligence") and any(
+                    features.get("skills") and any(
                         (features.get("intelligence_features") or {}).get(k) is not False for k in SKILL_SMART))}],
         }
 
