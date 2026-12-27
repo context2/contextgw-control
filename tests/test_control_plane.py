@@ -666,5 +666,5 @@ def test_skills_pushed_when_the_gateway_has_it(registered, fake, store, settings
     assert plan["features"]["intelligence_features"] == dict.fromkeys(
         ("skill_review", "skill_recommendation", "skill_quality", "skill_describe"), True)
     free = fake.orgs["basic-co"]["plan"]
-    assert free["features"]["skills"] is False and free["limits"]["skills"] == 0
+    assert free["features"]["skills"] is True and free["limits"]["skills"] == 10
     assert registered.get("/api/orgs/eu-1:acme").json()["plan"]["limits"]["skills"] == 500

@@ -268,8 +268,17 @@ def build_app(
                 plan["models"] = copy.deepcopy(PLANS[pid]["models"])
                 for record in store.data["orgs"].values():  # its organizations are pushed once, by the next poll
                     record["synced"] = bool(record.get("synced")) and record.get("plan_id") != pid
+    if held.get("skills_v", 0) < 1:  # the Basic plan holds 10 skills: it was 0 and off; a count an operator set stays
+        free = plans.get("free")
+        if free and not free.get("limits", {}).get("skills") and not free.get("features", {}).get("skills"):
+            free["limits"]["skills"], free["limits"]["skill_bytes"] = 10, 50_000_000
+            free["features"]["skills"] = True
+            if "10 skills" not in free.get("highlights", []):
+                free.setdefault("highlights", []).append("10 skills")
+            for record in store.data["orgs"].values():  # its organizations are pushed once, by the next poll
+                record["synced"] = bool(record.get("synced")) and record.get("plan_id") != "free"
     store.data["catalog"] = {"plans": sorted({*held["plans"], *PLANS}), "limits": list(LIMITS), "fields": list(FIELDS),
-                             "renamed": True, "features_v": 3, "models_v": 1}
+                             "renamed": True, "features_v": 3, "models_v": 1, "skills_v": 1}
     store.save()
     adopt_plan = settings.adopt_plan if settings.adopt_plan in plans else DEFAULT_PLAN
     signup_plan = settings.signup_plan if settings.signup_plan in plans else DEFAULT_PLAN
