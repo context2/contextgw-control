@@ -30,7 +30,7 @@ CP_AUTH=off python -m cp.app                  # http://127.0.0.1:8200, state in 
 pytest && ruff check .
 ```
 
-In a cluster it is one service of the [SaaS chart](https://github.com/context2/contextgw-deployment-pipeline).
+In a cluster it is one service of the [SaaS chart](https://github.com/context2/saas-deployment-pipeline).
 
 ## What it does
 
