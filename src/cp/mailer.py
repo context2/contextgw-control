@@ -52,6 +52,7 @@ class MailSettings:
     api_key: str | None = None  # the Resend API key; over SMTP it is the password, with the user "resend"
     console_url: str = "https://console.cxt2.xyz"
     docs_url: str = "https://contextgw.cxt2.xyz/docs"
+    logo_url: str = "https://control.cxt2.xyz/img"  # where mail-logo.png and mail-logo-dark.png are served
     support_email: str = "support@cxt2.xyz"
 
     @classmethod
@@ -68,6 +69,7 @@ class MailSettings:
             transport=env("CP_MAIL_TRANSPORT", "api"),
             api_key=env("CP_RESEND_API_KEY"),
             console_url=env("CP_CONSOLE_URL", cls.console_url),
+            logo_url=env("CP_MAIL_LOGO_URL", cls.logo_url),
             support_email=env("CP_SUPPORT_EMAIL", cls.support_email),
         )
 
@@ -253,6 +255,7 @@ class Mailer:
         return {
             "console_url": s.console_url,
             "docs_url": s.docs_url,
+            "logo_url": s.logo_url,
             "support_email": s.support_email,
         }
 

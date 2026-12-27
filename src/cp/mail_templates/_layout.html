@@ -5,6 +5,7 @@
 .bg{background:#0f0f0f !important}.card{background:#181818 !important;border-color:#333333 !important}
 .ink{color:#f5f5f5 !important}.tx{color:#d4d4d4 !important}.mu{color:#a1a1a1 !important}
 .ln{border-color:#333333 !important}.box{background:#262626 !important;border-color:#333333 !important}
+.logo-l{display:none !important}.logo-d{display:block !important;max-height:none !important;overflow:visible !important}
 {%- endset -%}
 <!doctype html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -34,6 +35,7 @@ u + #body a{color:inherit;text-decoration:none}
 [data-ogsc] .ink{color:#f5f5f5 !important}[data-ogsc] .tx{color:#d4d4d4 !important}[data-ogsc] .mu{color:#a1a1a1 !important}
 [data-ogsb] .bg{background:#0f0f0f !important}[data-ogsb] .card{background:#181818 !important}
 [data-ogsb] .box{background:#262626 !important}
+[data-ogsb] .logo-l{display:none !important}[data-ogsb] .logo-d{display:block !important;max-height:none !important}
 </style>
 </head>
 <body id="body" class="bg" style="margin:0;padding:0;background:#f5f5f5;word-spacing:normal">
@@ -46,7 +48,7 @@ u + #body a{color:inherit;text-decoration:none}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td class="pad" style="padding:32px 40px 36px">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<!--[if !mso]><!--><td valign="middle" style="padding-right:10px;font-size:0;line-height:0;white-space:nowrap"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:#0044f4;vertical-align:middle"></span><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:#00fabe;margin-left:-5px;vertical-align:middle;opacity:0.92"></span></td><!--<![endif]-->
+<td valign="middle" style="padding-right:10px;font-size:0;line-height:0"><img src="{{ logo_url }}/mail-logo.png" width="28" height="28" alt="" class="logo-l" style="display:block;width:28px;height:28px;border:0"><img src="{{ logo_url }}/mail-logo-dark.png" width="28" height="28" alt="" class="logo-d" style="display:none;width:28px;height:28px;border:0;max-height:0;overflow:hidden;mso-hide:all"></td>
 <td valign="middle" class="ink" style="font:600 15px/20px {{ F }};letter-spacing:-0.01em;color:#0a0a0a">Context Gateway</td>
 </tr></table>
 <p class="mu" style="margin:32px 0 10px;font:500 13px/18px {{ F }};color:#737373">{{ group }}</p>
