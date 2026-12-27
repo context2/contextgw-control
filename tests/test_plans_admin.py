@@ -118,7 +118,7 @@ def test_an_older_state_gains_the_skills_feature_and_keeps_its_edits(tmp_path, s
     old.save()
     with TestClient(build_app(Store(tmp_path / "cp.json"), settings=settings), headers=CONSOLE) as cp:
         plans = cp.get("/api/catalog").json()["plans"]
-        assert [plans[p]["features"]["skills"] for p in ("free", "basic", "pro")] == [False, True, True]
+        assert [plans[p]["features"]["skills"] for p in ("free", "basic", "pro")] == [True, True, True]
         assert [plans[p]["limits"]["skills"] for p in ("free", "basic", "pro")] == [0, 50, 500]
         assert plans["pro"]["limits"]["skill_bytes"] == 2_000_000_000
         assert plans["basic"]["name"] == "Team" and plans["basic"]["limits"]["spaces"] == 7

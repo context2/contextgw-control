@@ -274,7 +274,7 @@ ENTRIES: dict[str, Entry] = {
     "gateway_timeout": Entry(504, "Gateway too slow", "{who} did not answer in time while {doing}. Nothing was "
                              "changed, so try again in a minute.", customer=DOWN),
     "gateway_timeout_change": Entry(504, "Gateway too slow",
-                                         "{who} did not answer in time while {doing}. Check its status "
+                                         "{who} did not answer in time while {doing}. Check the current status "
                                          "before you try again: the change may be done.",
                                     customer=SLOW_CHANGE),
     "gateway_credentials": Entry(502, "Gateway refused access",
