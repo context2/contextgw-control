@@ -42,7 +42,7 @@ function PlanTable({ rows }: { rows: Data['plans_mix'] }) {
 function BusyTable({ rows }: { rows: Busy[] }) {
   const go = useGo();
   const columns: Column<Busy>[] = [
-    { key: 'name', title: 'Organization', render: (o) => (<div><Text size="sm" fw={500}>{o.name}</Text><SubId name={o.name} id={o.org_id} /></div>) },
+    { key: 'name', title: 'Organization', render: (o) => (<div><Text size="sm" fw={500}>{o.name}</Text></div>) },
     { key: 'plan', title: 'Plan', render: (o) => o.plan_name },
     { key: 'searches', title: 'Searches today', render: (o) => <span className="tabular">{num(o.searches)}</span> },
     { key: 'tokens', title: 'Tokens today', render: (o) => <span className="tabular">{num(o.tokens)}</span> },
