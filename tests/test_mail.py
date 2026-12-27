@@ -70,7 +70,7 @@ def test_every_template_renders_with_its_sample(mailer, template):
     assert "{{" not in shown.html and "{%" not in shown.html and "{{" not in shown.subject
     assert shown.subject and "<table" in shown.html and shown.text.strip()
     assert f"<title>{shown.subject}</title>" in shown.html.replace("&#39;", "'")
-    assert "/img/mail-logo.png" in shown.html and "/img/mail-logo-dark.png" in shown.html  # the brand mark, both schemes
+    assert "/img/mail-logo.png" in shown.html and "/img/mail-logo-dark.png" in shown.html  # the mark, both schemes
     assert "prefers-color-scheme: dark" in shown.html
     assert "·" not in shown.html + shown.text and "!" not in shown.subject + shown.text
     assert not FALLBACK.search(shown.html + shown.text)  # the button is the link: no "if it does not work" line
